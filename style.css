@@ -1,0 +1,111 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+
+body {
+    background: radial-gradient(circle at top, #0f2027, #203a43, #2c5364);
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 20px;
+    padding: 30px;
+}
+
+
+.card {
+    background: rgba(255, 255, 255, 0.08);
+    border-radius: 15px;
+    padding: 20px;
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    color: #fff;
+    position: relative;
+    overflow: hidden;
+    transition: 0.3s;
+    max-height: 100%;
+    overflow-y: auto;
+}
+
+
+.card::-webkit-scrollbar {
+    width: 6px;
+}
+
+.card::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.card::-webkit-scrollbar-thumb {
+    background: #00e5ff;
+    border-radius: 10px;
+}
+
+
+.card {
+    scrollbar-width: thin;
+    scrollbar-color: #00e5ff transparent;
+}
+
+.card::before {
+    content: "";
+    position: absolute;
+    width: 150%;
+    height: 150%;
+    background: linear-gradient(120deg, transparent, rgba(255,255,255,0.2), transparent);
+    transform: rotate(25deg);
+    top: -50%;
+    left: -50%;
+    opacity: 0;
+    transition: 0.5s;
+}
+
+.card:hover::before {
+    opacity: 1;
+    left: 100%;
+}
+
+
+.card:hover {
+    transform: scale(1.03);
+    border-color: #00e5ff;
+}
+
+
+.card h2 {
+    text-align: center;
+    margin-bottom: 10px;
+    color: #00e5ff;
+    letter-spacing: 1px;
+}
+
+
+.card h3 {
+    font-size: 14px;
+    margin-bottom: 8px;
+    color: #ccc;
+}
+
+
+.card p {
+    font-size: 13px;
+    margin-bottom: 6px;
+}
+
+
+.card img {
+    width: 100%;
+    border-radius: 10px;
+    margin: 12px 0;
+    border: 2px solid rgba(255,255,255,0.2);
+}
+
+
+.card h4 {
+    margin-top: 10px;
+    font-size: 14px;
+    color: #ffcc00;
+}
